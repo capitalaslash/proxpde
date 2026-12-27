@@ -43,8 +43,8 @@ using SparseMatrix = Eigen::SparseMatrix<double, StorageToEigen_V<Storage>>;
 // using LUSolver =
 //     Eigen::SparseLU<SparseMatrix<StorageType::ClmMajor>, Eigen::COLAMDOrdering<int>>;
 using LUSolver = Eigen::UmfPackLU<SparseMatrix<StorageType::ClmMajor>>;
-using IterSolver = Eigen::GMRES<
-    // Eigen::BiCGSTAB<
+using IterSolver = Eigen::BiCGSTAB<
+    // Eigen::GMRES<
     SparseMatrix<StorageType::RowMajor>,
     // Eigen::IncompleteLUT<double>
     Eigen::DiagonalPreconditioner<double>>;

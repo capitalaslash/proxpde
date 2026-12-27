@@ -56,7 +56,7 @@ struct Eqn
 
   LhsTup const & lhsAssemblies;
   RhsTup const & rhsAssemblies;
-  BCList_T const & bcList;
+  BCList_T const bcList;
   Var & sol;
   Builder<Storage> builder;
   RecommendedSolverType<Storage> solver;

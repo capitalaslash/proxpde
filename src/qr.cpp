@@ -350,8 +350,8 @@ std::array<SideGaussQR<Triangle, 2U>::Vec_T, 2U * 3U> const
         SideGaussQR<Triangle, 2U>::Vec_T{0.5 * (1. + sqrt13rd), 0.5 * (1. - sqrt13rd)},
         SideGaussQR<Triangle, 2U>::Vec_T{0.5 * (1. - sqrt13rd), 0.5 * (1. + sqrt13rd)},
 
-        SideGaussQR<Triangle, 2U>::Vec_T{0.0, 0.5 * (1. - sqrt13rd)},
         SideGaussQR<Triangle, 2U>::Vec_T{0.0, 0.5 * (1. + sqrt13rd)},
+        SideGaussQR<Triangle, 2U>::Vec_T{0.0, 0.5 * (1. - sqrt13rd)},
     }};
 
 // clang-format off
@@ -369,9 +369,9 @@ std::array<SideGaussQR<Triangle, 3U>::Vec_T, 3U * 3U> const
         SideGaussQR<Triangle, 3U>::Vec_T{0.5, 0.5},
         SideGaussQR<Triangle, 3U>::Vec_T{0.5 * (1. - sqrt35th), 0.5 * (1. + sqrt35th)},
 
-        SideGaussQR<Triangle, 3U>::Vec_T{0.0, 0.5 * (1. - sqrt35th)},
-        SideGaussQR<Triangle, 3U>::Vec_T{0.0, 0.5},
         SideGaussQR<Triangle, 3U>::Vec_T{0.0, 0.5 * (1. + sqrt35th)},
+        SideGaussQR<Triangle, 3U>::Vec_T{0.0, 0.5},
+        SideGaussQR<Triangle, 3U>::Vec_T{0.0, 0.5 * (1. - sqrt35th)},
     }};
 // clang-format on
 
@@ -389,11 +389,11 @@ std::array<SideGaussQR<Quad, 2U>::Vec_T, 2U * 4U> const SideGaussQR<Quad, 2U>::n
     SideGaussQR<Quad, 2U>::Vec_T{1.0, -sqrt13rd},
     SideGaussQR<Quad, 2U>::Vec_T{1.0, sqrt13rd},
     // top
-    SideGaussQR<Quad, 2U>::Vec_T{-sqrt13rd, 1.0},
     SideGaussQR<Quad, 2U>::Vec_T{sqrt13rd, 1.0},
+    SideGaussQR<Quad, 2U>::Vec_T{-sqrt13rd, 1.0},
     // left
-    SideGaussQR<Quad, 2U>::Vec_T{-1.0, -sqrt13rd},
     SideGaussQR<Quad, 2U>::Vec_T{-1.0, sqrt13rd},
+    SideGaussQR<Quad, 2U>::Vec_T{-1.0, -sqrt13rd},
 }};
 
 // clang-format off
@@ -415,13 +415,13 @@ std::array<SideGaussQR<Quad, 3U>::Vec_T, 3U * 4U> const SideGaussQR<Quad, 3U>::n
     SideGaussQR<Quad, 3U>::Vec_T{1.0,      0.0L},
     SideGaussQR<Quad, 3U>::Vec_T{1.0,  sqrt35th},
     // top
-    SideGaussQR<Quad, 3U>::Vec_T{-sqrt35th, 1.0},
-    SideGaussQR<Quad, 3U>::Vec_T{     0.0L, 1.0},
     SideGaussQR<Quad, 3U>::Vec_T{ sqrt35th, 1.0},
+    SideGaussQR<Quad, 3U>::Vec_T{     0.0L, 1.0},
+    SideGaussQR<Quad, 3U>::Vec_T{-sqrt35th, 1.0},
     // left
-    SideGaussQR<Quad, 3U>::Vec_T{-1.0, -sqrt35th},
-    SideGaussQR<Quad, 3U>::Vec_T{-1.0,      0.0L},
     SideGaussQR<Quad, 3U>::Vec_T{-1.0,  sqrt35th},
+    SideGaussQR<Quad, 3U>::Vec_T{-1.0,      0.0L},
+    SideGaussQR<Quad, 3U>::Vec_T{-1.0, -sqrt35th},
 }};
 // clang-format on
 
@@ -441,20 +441,20 @@ template <>
 std::array<SideGaussQR<Tetrahedron, 3U>::Vec_T, 3U * 4U> const
     SideGaussQR<Tetrahedron, 3U>::node = {{
         SideGaussQR<Tetrahedron, 3U>::Vec_T{1. / 6, 1. / 6, 0.0},
-        SideGaussQR<Tetrahedron, 3U>::Vec_T{2. / 3, 1. / 6, 0.0},
         SideGaussQR<Tetrahedron, 3U>::Vec_T{1. / 6, 2. / 3, 0.0},
+        SideGaussQR<Tetrahedron, 3U>::Vec_T{2. / 3, 1. / 6, 0.0},
 
         SideGaussQR<Tetrahedron, 3U>::Vec_T{1. / 6, 0.0, 1. / 6},
         SideGaussQR<Tetrahedron, 3U>::Vec_T{2. / 3, 0.0, 1. / 6},
         SideGaussQR<Tetrahedron, 3U>::Vec_T{1. / 6, 0.0, 2. / 3},
 
         SideGaussQR<Tetrahedron, 3U>::Vec_T{0.0, 1. / 6, 1. / 6},
-        SideGaussQR<Tetrahedron, 3U>::Vec_T{0.0, 2. / 3, 1. / 6},
         SideGaussQR<Tetrahedron, 3U>::Vec_T{0.0, 1. / 6, 2. / 3},
+        SideGaussQR<Tetrahedron, 3U>::Vec_T{0.0, 2. / 3, 1. / 6},
 
-        SideGaussQR<Tetrahedron, 3U>::Vec_T{1. / 6, 1. / 6, 2. / 3},
         SideGaussQR<Tetrahedron, 3U>::Vec_T{2. / 3, 1. / 6, 1. / 6},
         SideGaussQR<Tetrahedron, 3U>::Vec_T{1. / 6, 2. / 3, 1. / 6},
+        SideGaussQR<Tetrahedron, 3U>::Vec_T{1. / 6, 1. / 6, 2. / 3},
 }};
 // clang-format on
 
@@ -476,34 +476,34 @@ std::array<SideGaussQR<Hexahedron, 4U>::Vec_T, 4U * 6U> const
     SideGaussQR<Hexahedron, 4U>::node = {{
         // back
         SideGaussQR<Hexahedron, 4U>::Vec_T{-sqrt13rd, -sqrt13rd, -1.0},
+        SideGaussQR<Hexahedron, 4U>::Vec_T{-sqrt13rd, +sqrt13rd, -1.0},
         SideGaussQR<Hexahedron, 4U>::Vec_T{+sqrt13rd, -sqrt13rd, -1.0},
         SideGaussQR<Hexahedron, 4U>::Vec_T{+sqrt13rd, +sqrt13rd, -1.0},
-        SideGaussQR<Hexahedron, 4U>::Vec_T{-sqrt13rd, +sqrt13rd, -1.0},
         // left
-        SideGaussQR<Hexahedron, 4U>::Vec_T{-1.0, -sqrt13rd, -sqrt13rd},
         SideGaussQR<Hexahedron, 4U>::Vec_T{-1.0, +sqrt13rd, -sqrt13rd},
+        SideGaussQR<Hexahedron, 4U>::Vec_T{-1.0, -sqrt13rd, -sqrt13rd},
         SideGaussQR<Hexahedron, 4U>::Vec_T{-1.0, +sqrt13rd, +sqrt13rd},
         SideGaussQR<Hexahedron, 4U>::Vec_T{-1.0, -sqrt13rd, +sqrt13rd},
         // bottom
         SideGaussQR<Hexahedron, 4U>::Vec_T{-sqrt13rd, -1.0, -sqrt13rd},
         SideGaussQR<Hexahedron, 4U>::Vec_T{+sqrt13rd, -1.0, -sqrt13rd},
-        SideGaussQR<Hexahedron, 4U>::Vec_T{+sqrt13rd, -1.0, +sqrt13rd},
         SideGaussQR<Hexahedron, 4U>::Vec_T{-sqrt13rd, -1.0, +sqrt13rd},
+        SideGaussQR<Hexahedron, 4U>::Vec_T{+sqrt13rd, -1.0, +sqrt13rd},
         // right
         SideGaussQR<Hexahedron, 4U>::Vec_T{+1.0, -sqrt13rd, -sqrt13rd},
         SideGaussQR<Hexahedron, 4U>::Vec_T{+1.0, +sqrt13rd, -sqrt13rd},
-        SideGaussQR<Hexahedron, 4U>::Vec_T{+1.0, +sqrt13rd, +sqrt13rd},
         SideGaussQR<Hexahedron, 4U>::Vec_T{+1.0, -sqrt13rd, +sqrt13rd},
+        SideGaussQR<Hexahedron, 4U>::Vec_T{+1.0, +sqrt13rd, +sqrt13rd},
         // top
-        SideGaussQR<Hexahedron, 4U>::Vec_T{-sqrt13rd, +1.0, -sqrt13rd},
         SideGaussQR<Hexahedron, 4U>::Vec_T{+sqrt13rd, +1.0, -sqrt13rd},
+        SideGaussQR<Hexahedron, 4U>::Vec_T{-sqrt13rd, +1.0, -sqrt13rd},
         SideGaussQR<Hexahedron, 4U>::Vec_T{+sqrt13rd, +1.0, +sqrt13rd},
         SideGaussQR<Hexahedron, 4U>::Vec_T{-sqrt13rd, +1.0, +sqrt13rd},
         // front
         SideGaussQR<Hexahedron, 4U>::Vec_T{-sqrt13rd, -sqrt13rd, +1.0},
         SideGaussQR<Hexahedron, 4U>::Vec_T{+sqrt13rd, -sqrt13rd, +1.0},
-        SideGaussQR<Hexahedron, 4U>::Vec_T{+sqrt13rd, +sqrt13rd, +1.0},
         SideGaussQR<Hexahedron, 4U>::Vec_T{-sqrt13rd, +sqrt13rd, +1.0},
+        SideGaussQR<Hexahedron, 4U>::Vec_T{+sqrt13rd, +sqrt13rd, +1.0},
 }};
 // clang-format on
 

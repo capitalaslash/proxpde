@@ -1451,6 +1451,67 @@ inline constexpr bool mappingIsSeparate_v = MappingIsSeparate<RefFE>::value;
 
 // ----------------------------------------------------------------------------
 template <typename RefFE>
+struct GeoRefFE
+{
+  using type = RefFE;
+};
+
+template <>
+struct GeoRefFE<RefLineP0>
+{
+  using type = RefLineP1;
+};
+template <>
+struct GeoRefFE<RefTriangleP0>
+{
+  using type = RefTriangleP1;
+};
+template <>
+struct GeoRefFE<RefTriangleCR1>
+{
+  using type = RefTriangleP1;
+};
+template <>
+struct GeoRefFE<RefTriangleRT0>
+{
+  using type = RefTriangleP1;
+};
+template <>
+struct GeoRefFE<RefQuadP0>
+{
+  using type = RefQuadQ1;
+};
+template <>
+struct GeoRefFE<RefQuadRT0>
+{
+  using type = RefQuadQ1;
+};
+template <>
+struct GeoRefFE<RefTetrahedronP0>
+{
+  using type = RefTetrahedronP1;
+};
+template <>
+struct GeoRefFE<RefTetrahedronRT0>
+{
+  using type = RefTetrahedronP1;
+};
+template <>
+struct GeoRefFE<RefHexahedronP0>
+{
+  using type = RefHexahedronQ1;
+};
+template <>
+struct GeoRefFE<RefHexahedronRT0>
+{
+  using type = RefHexahedronQ1;
+};
+
+template <typename RefFE>
+using GeoRefFE_T = typename GeoRefFE<RefFE>::type;
+
+// ----------------------------------------------------------------------------
+template <typename RefFE>
 struct EnableSecondDeriv
 {
   bool static constexpr value = false;

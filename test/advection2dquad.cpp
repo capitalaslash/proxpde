@@ -124,5 +124,5 @@ int main(/*int argc, char * argv[]*/)
 
   double errorNorm = (c.data - oneField).norm();
   fmt::println("the norm of the error is {:.16e}", errorNorm);
-  return checkError({errorNorm}, {6.389801046171856e-05});
+  return checkError({errorNorm}, {6.398302503508837e-05});
 }

@@ -39,6 +39,7 @@ struct CurFE
       for (uint i = 0; i < RefFE::numGeoDOFs; ++i)
       {
         mapping[q].row(i) = RefFE::mapping[i](QR_T::node[q]);
+        geoPhi[q](i) = GeoRefFE_T<RefFE>::phiFun[i](QR_T::node[q]);
       }
     }
   }
@@ -63,9 +64,12 @@ struct CurFE
     for (uint q = 0; q < QR_T::numPts; ++q)
     {
       jac[q] = JacMat_T::Zero();
+      // forward mapping on qpoint
+      qpoint[q] = Vec3::Zero();
       for (uint n = 0; n < RefFE::numGeoDOFs; ++n)
       {
         jac[q] += mappingPts[n] * mapping[q].row(n);
+        qpoint[q] += geoPhi[q](n) * mappingPts[n];
       }
 
       // J^+ = (J^T J)^-1 J^T
@@ -75,8 +79,6 @@ struct CurFE
       jacPlus[q] = jTjI * jac[q].transpose();
 
       JxW[q] = detJ[q] * QR_T::weight[q];
-      // forward mapping on qpoint
-      qpoint[q] = elem->origin() + jac[q] * QR_T::node[q];
 
       // TODO: phi values on qpoints are unaffected by the change of coords
       // this update can potentially be done in the constructor
@@ -109,13 +111,13 @@ struct CurFE
 
   Vec3 map(FVec<dim> const & pt)
   {
-    JacMat_T jac = JacMat_T::Zero();
+    Vec3 mappedPt = Vec3::Zero();
     auto const mappingPts = RefFE::mappingPts(*elem);
     for (uint n = 0; n < RefFE::numGeoDOFs; ++n)
     {
-      jac += mappingPts[n] * (RefFE::mapping[n](pt)).transpose();
+      mappedPt += GeoRefFE_T<RefFE>::phiFun[n](pt) * mappingPts[n];
     }
-    return elem->origin() + jac * pt;
+    return mappedPt;
   }
 
   FVec<dim> approxInverseMap(Vec3 const & pt)
@@ -134,7 +136,6 @@ struct CurFE
   {
     FVec<dim> approxPt = approxInverseMap(pt);
     auto const mappingPts = RefFE::mappingPts(*elem);
-    auto const origin = elem->origin();
     int iter = 0;
     static constexpr int maxIter = 30;
     while (iter < maxIter)
@@ -144,7 +145,7 @@ struct CurFE
       {
         jac += mappingPts[n] * (RefFE::mapping[n](approxPt)).transpose();
       }
-      Vec3 const predictedPt = origin + jac * approxPt;
+      Vec3 const predictedPt = map(approxPt);
       // filelog << iter << " " << std::setprecision(16) << approxPt.transpose() << " "
       // << (pt - predictedPt).norm() << std::endl;
       Vec3 const deltaReal = pt - predictedPt;
@@ -181,6 +182,7 @@ struct CurFE
   std::array<FMat<numDOFs * 3, 3>, QR_T::numPts> d2phi;
 #endif
   std::array<FMat<RefFE::numGeoDOFs, dim>, QR_T::numPts> mapping;
+  std::array<FVec<RefFE::numGeoDOFs>, QR_T::numPts> geoPhi;
 };
 
 template <typename RefFE, typename QR>
@@ -225,6 +227,7 @@ struct VectorCurFE
       for (uint i = 0; i < RefFE::numGeoDOFs; ++i)
       {
         mapping[q].row(i) = RefFE::mapping[i](QR_T::node[q]);
+        geoPhi[q](i) = GeoRefFE_T<RefFE>::phiFun[i](QR_T::node[q]);
       }
     }
     for (uint i = 0; i < RefFE::numGeoDOFs; ++i)
@@ -276,9 +279,12 @@ struct VectorCurFE
     for (uint q = 0; q < QR_T::numPts; ++q)
     {
       jac[q] = JacMat_T::Zero();
+      // forward mapping on qpoint
+      qpoint[q] = Vec3::Zero();
       for (uint n = 0; n < RefFE::numGeoDOFs; ++n)
       {
         jac[q] += mappingPts[n] * mapping[q].row(n);
+        qpoint[q] += geoPhi[q](n) * mappingPts[n];
       }
 
       // J^+ = (J^T J)^-1 J^T
@@ -289,8 +295,6 @@ struct VectorCurFE
 
       JxW[q] = detJ[q] * QR_T::weight[q];
       JxW0[q] = detJ0 * QR_T::weight[q];
-      // forward mapping on qpoint
-      qpoint[q] = elem->origin() + jac[q] * QR_T::node[q];
 
       // Piola transformation
       double const detJInv = 1. / detJ[q];
@@ -317,13 +321,13 @@ struct VectorCurFE
 
   Vec3 map(FVec<dim> const & pt)
   {
-    JacMat_T jac = JacMat_T::Zero();
+    Vec3 mappedPt = Vec3::Zero();
     auto const mappingPts = RefFE::mappingPts(*elem);
     for (uint n = 0; n < RefFE::numGeoDOFs; ++n)
     {
-      jac += mappingPts[n] * (RefFE::mapping[n](pt)).transpose();
+      mappedPt += GeoRefFE_T<RefFE>::phiFun[n](pt) * mappingPts[n];
     }
-    return elem->origin() + jac * pt;
+    return mappedPt;
   }
 
   FVec<dim> approxInverseMap(Vec3 const & pt)
@@ -342,7 +346,6 @@ struct VectorCurFE
   {
     FVec<dim> approxPt = approxInverseMap(pt);
     auto const mappingPts = RefFE::mappingPts(*elem);
-    auto const origin = elem->origin();
     int iter = 0;
     static constexpr int maxIter = 30;
     while (iter < maxIter)
@@ -352,7 +355,7 @@ struct VectorCurFE
       {
         jac += mappingPts[n] * (RefFE::mapping[n](approxPt)).transpose();
       }
-      Vec3 const predictedPt = origin + jac * approxPt;
+      Vec3 const predictedPt = map(approxPt);
       // filelog << iter << " " << std::setprecision(16) << approxPt.transpose() << " "
       // << (pt - predictedPt).norm() << std::endl;
       Vec3 const deltaReal = pt - predictedPt;
@@ -393,6 +396,7 @@ struct VectorCurFE
   std::array<FVec<numDOFs>, QR_T::numPts> divphi;
   std::array<FVec<numDOFs>, QR_T::numPts> divphi0;
   std::array<FMat<RefFE::numGeoDOFs, dim>, QR_T::numPts> mapping;
+  std::array<FVec<RefFE::numGeoDOFs>, QR_T::numPts> geoPhi;
   FMat<RefFE::numGeoDOFs, dim> mapping0;
 };
 

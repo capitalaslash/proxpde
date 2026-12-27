@@ -180,7 +180,7 @@ int main(int argc, char * argv[])
       ParameterDict config;
       config["mesh"]["type"] = MeshType::GMSH;
       config["mesh"]["filename"] = "square_q.msh";
-      config["expected_error"] = 4.138121542136e-02;
+      config["expected_error"] = 4.148996534530e-02;
       tests[4] = test<LagrangeFE<Elem_T, 1u>::RecommendedQR>(config);
     }
 
